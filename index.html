@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invitación Digital - 25 Aniversario CEA Noel Kempff Mercado B</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-green: #2E7D32;
+            --yellow-accent: #FFD700;
+            --red-accent: #D32F2F;
+            --black-text: #000000;
+            --background: #FFFFFF;
+            --shadow: rgba(0, 0, 0, 0.2);
+        }
+
+        body {
+            background: var(--primary-green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            height: 100vh;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            color: var(--black-text);
+        }
+
+        h1 {
+            font-family: 'cursive'; /* Puedes cambiar a una fuente de Google si lo subes */
+            text-align: center;
+            font-size: 60px;
+            margin-bottom: 50px;
+            color: var(--yellow-accent);
+            text-shadow: 2px 2px 4px var(--black-text);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .container {
+            width: 450px;
+            position: relative;
+        }
+
+        .wrapper {
+            position: relative;
+            background: var(--background);
+            box-shadow: 0 0 40px var(--shadow);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .envelope {
+            position: relative;
+            width: 450px;
+            height: 350px;
+        }
+
+        .envelope::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 4;
+            border-top: 200px solid var(--primary-green);
+            border-right: 225px solid transparent;
+            border-left: 225px solid transparent;
+            transform-origin: top;
+            transition: all 0.5s ease-in-out 0.7s;
+            border-radius: 10px;
+        }
+
+        .right-flap, .left-flap {
+            position: absolute;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--background);
+        }
+
+        .right-flap {
+            right: 0;
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+            border-bottom-right-radius: 10px;
+            border-top-right-radius: 10px;
+            border-bottom-left-radius: 10px;
+            background: var(--primary-green);
+        }
+
+        .left-flap {
+            left: 0;
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+            border-bottom-left-radius: 10px;
+            border-top-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+            background: var(--primary-green);
+        }
+
+        .letter {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--background);
+            z-index: 3;
+            transform: translateY(0);
+            transition: transform 0.5s ease-in-out;
+            overflow-y: auto;
+            padding: 20px;
+            box-shadow: 0 0 20px var(--shadow);
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .content p, .content ul {
+            font-size: 16px;
+            line-height: 1.6;
+            animation: fadeIn 1s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .logo-seal {
+            position: absolute;
+            top: 140px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: auto;
+            z-index: 5;
+            cursor: pointer;
+            transition: transform 0.5s ease;
+        }
+
+        .logo {
+            display: block;
+            margin: 20px auto;
+            width: 200px;
+            height: auto;
+            border: 2px solid var(--yellow-accent);
+            border-radius: 10px;
+            animation: rotate 5s infinite linear;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .confirm-btn {
+            background: var(--yellow-accent);
+            color: var(--black-text);
+            border: none;
+            padding: 10px 20px;
+            font-size: 18px;
+            cursor: pointer;
+            margin-top: 20px;
+            border-radius: 5px;
+            transition: background 0.3s, transform 0.3s;
+        }
+
+        .confirm-btn:hover {
+            background: var(--red-accent);
+            transform: scale(1.1);
+        }
+
+        .wrapper.open .envelope::before {
+            transform: rotateX(180deg);
+            transition: all 0.5s ease-in-out;
+        }
+
+        .wrapper.open .logo-seal {
+            transform: translateX(-50%) rotate(90deg);
+            transition-delay: 0.4s;
+        }
+
+        .wrapper.open .letter {
+            transform: translateY(-340px);
+            z-index: 1000;
+        }
+
+        .letter.closing-letter {
+            transform: translateY(-340px);
+            transition: transform 0.5s ease-out;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+        }
+
+        .modal-content {
+            background: var(--background);
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            animation: zoomIn 0.5s ease;
+            position: relative;
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(0); }
+            to { transform: scale(1); }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* Confeti JS effects */
+        canvas#confetti {
+            position: fixed;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 10001;
+        }
+
+        .star {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: var(--yellow-accent);
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+            animation: twinkle 2s infinite alternate;
+        }
+
+        .star1 { top: 20px; left: 20px; }
+        .star2 { top: 80px; left: 80px; }
+        .star3 { top: 120px; left: 40px; }
+
+        @keyframes twinkle {
+            0% { opacity: 0.3; }
+            100% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <h1>Feliz 25 Aniversario</h1>
+    <div class="container">
+        <div class="wrapper envelope">
+            <div class="envelope">
+                <div class="letter">
+                    <div class="content">
+                        <strong>¡Querida Comunidad Educativa!</strong>
+                        <p>Es un placer invitarte a celebrar el 25 aniversario del Centro de Educación Alternativa Noel Kempff Mercado B.</p>
+                        <p>Durante estos 25 años, hemos formado generaciones comprometidas con la educación alternativa, promoviendo valores de innovación, inclusión y excelencia.</p>
+                        <p><strong>Detalles del Evento:</strong></p>
+                        <ul>
+                            <li><strong>Fecha:</strong> 03 de septiembre de 2025</li>
+                            <li><strong>Lugar:</strong> Instalaciones del CEA Noel Kempff Mercado B, Santa Cruz, Bolivia</li>
+                            <li><strong>Hora:</strong> 18:00 horas</li>
+                            <li><strong>Actividades:</strong> Ceremonia conmemorativa, presentaciones culturales y cena de gala.</li>
+                        </ul>
+                        <p>¡Te esperamos para compartir este momento especial! Confirma tu asistencia abajo.</p>
+                        <img src="logo.png" alt="Logo CEA Noel Kempff Mercado B" class="logo">
+                        <button class="confirm-btn" onclick="confirmAttendance()">Confirmar Asistencia</button>
+                    </div>
+                </div>
+            </div>
+            <img src="logo.png" alt="Sello Logo" class="logo-seal" onclick="openEnvelope()">
+            <div class="right-flap"></div>
+            <div class="left-flap"></div>
+            <div class="star star1"></div>
+            <div class="star star2"></div>
+            <div class="star star3"></div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <h2>¡Gracias por confirmar!</h2>
+            <p>Tu asistencia al 25 Aniversario ha sido registrada. ¡Nos vemos allí!</p>
+            <img src="logo.png" alt="Logo" class="logo" style="width: 150px;">
+        </div>
+    </div>
+    <canvas id="confetti"></canvas>
+
+    <script>
+        function openEnvelope() {
+            const wrapper = document.querySelector('.wrapper');
+            const letter = document.querySelector('.letter');
+            if (!letter.classList.contains('open')) {
+                wrapper.classList.add('open');
+                letter.classList.add('open');
+                wrapper.classList.add('deactivate-envelope');
+            }
+        }
+
+        document.addEventListener('click', (e) => {
+            const letter = document.querySelector('.letter');
+            if (e.target.closest('.letter') && !e.target.closest('.confirm-btn')) {
+                if (letter.classList.contains('open')) {
+                    letter.classList.add('closing-letter');
+                    setTimeout(() => {
+                        letter.classList.remove('closing-letter');
+                        letter.classList.remove('open');
+                        document.querySelector('.wrapper').classList.remove('open');
+                        document.querySelector('.wrapper').classList.remove('deactivate-envelope');
+                    }, 500);
+                }
+            }
+        });
+
+        function confirmAttendance() {
+            const modal = document.getElementById('modal');
+            modal.style.display = 'flex';
+            launchConfetti();
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('modal');
+            modal.style.display = 'none';
+        }
+
+        // Confeti effect
+        function launchConfetti() {
+            const canvas = document.getElementById('confetti');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            const ctx = canvas.getContext('2d');
+            const particles = [];
+            const colors = ['#FFD700', '#D32F2F', '#2E7D32'];
+
+            for (let i = 0; i < 200; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    r: Math.random() * 5 + 2,
+                    d: Math.random() * 200 + 100,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    tilt: Math.random() * 10 - 5,
+                    tiltAngle: Math.random() * Math.PI
+                });
+            }
+
+            function draw() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach((p, i) => {
+                    ctx.beginPath();
+                    ctx.lineWidth = p.r;
+                    ctx.strokeStyle = p.color;
+                    ctx.moveTo(p.x + p.tilt + p.r / 2, p.y);
+                    ctx.lineTo(p.x + p.tilt, p.y + p.tilt + p.r / 2);
+                    ctx.stroke();
+                    p.tiltAngle += 0.1;
+                    p.tilt = Math.sin(p.tiltAngle) * 15;
+                    p.y += (Math.cos(p.d) + 3 + p.r / 2) / 2;
+                    if (p.y > canvas.height) particles[i] = null;
+                });
+                particles = particles.filter(p => p);
+                if (particles.length > 0) requestAnimationFrame(draw);
+            }
+
+            draw();
+            setTimeout(() => { ctx.clearRect(0, 0, canvas.width, canvas.height); }, 5000);
+        }
+    </script>
+</body>
+</html>
